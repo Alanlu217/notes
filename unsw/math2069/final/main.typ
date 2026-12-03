@@ -560,6 +560,13 @@ $
 $
 #divider()
 
+Using the chain rule
+
+$
+  (partial f)/(partial x) & = 1/33(8x^33 + 9y^33)^(-32/33) times 8 dot 33 x^32 & = (8x^32)/(8x^33 + 9y^33)^(32/33) \
+  (partial f)/(partial y) & = 1/33(8x^33 + 9y^33)^(-32/33) times 9 dot 33 y^32 & = (9y^32)/(8x^33 + 9y^33)^(32/33) \
+$
+
 
 ==
 For positive integers $n$, find the following limits:
@@ -567,12 +574,20 @@ $
   lim_(n -> infinity) (partial f) / (partial x) (0, 1 / n), quad
   lim_(n -> infinity) (partial f) / (partial x) (1 / n, 1 / n).
 $
-Does
-$
-  lim_((x, y) -> (0, 0)) (partial f) / (partial x) (x, y)
-$
-exist?
+Does $lim_((x, y) -> (0, 0)) (partial f) / (partial x) (x, y)$ exist?
 #divider()
+
+$
+    (partial f)/(partial x)(0, 1/n) & = (8 dot 0^32)/(8 dot 0^33 + 9 dot (1/n)^33)^(32/33) \
+                                    & = 0 \
+  (partial f)/(partial x)(1/n, 1/n) & = (8 dot (1/n)^32)/(8 dot (1/n)^33 + 9 dot (1/n)^33)^(32/33) \
+                                    & = (8 dot n^(-32))/(8 dot n^(-33) + 9 dot n^(-33))^(32/33) \
+                                    & = (8 dot n^(-32))/(n^(-33) (8 + 9))^(32/33) \
+                                    & = (8 dot n^(-32))/(17^(32/33) n^(-32)) \
+                                    & = 8/17^(32/33)
+$
+
+It does not exist as you end up with $0/0$.
 
 
 ==
@@ -581,6 +596,16 @@ $
   (partial f) / (partial x) (0, 0) quad "and" quad (partial f) / (partial y) (0, 0).
 $
 #divider()
+
+Using first principles,
+$
+  (partial f)/(partial x)(0, 0) & = lim_(h->0) (f(0+h, 0) - f(0, 0))/h \
+                                & = (8h^33)^(1\/33) \
+                                & = 8^(1/33) \
+  (partial f)/(partial y)(0, 0) & = lim_(h->0) (f(0, 0+h) - f(0, 0))/h \
+                                & = (9h^33)^(1\/33) \
+                                & = 9^(1/33)
+$
 
 
 ==
@@ -594,3 +619,18 @@ What are the values of $nabla f(bold(0)) dot hat(bold(v))$ and $(partial f) / (p
 
 Is $f$ a differentiable function at the origin? Explain your answer.
 #divider()
+
+$
+  hat(v) = 1/norm(v) v & = 1/sqrt(37) vec(6, 1) \
+$
+
+$
+  nabla f(0) dot hat(v) & = vec(8^(1/33), 9^(1/33)) dot 1/sqrt(37) vec(6, 1) & = (6 dot 8^(1/33) + 9^(1/33))/sqrt(37)
+$
+
+$
+  (partial f)/(partial v)(0) & = lim_(h->0) (f(h hat(v)) - f(0))/h \
+                             & = (8 dot (6/sqrt(37) h)^33 + 9 dot (1/sqrt(37) h)^33)^(1\/33) / h \
+                             & = h(8 dot (6/sqrt(37))^33 + 9 dot (1/sqrt(37))^33)^(1/33) / h \
+                             & = (8 dot 6^33 + 9)^(1/33)/sqrt(37)
+$
