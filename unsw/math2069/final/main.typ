@@ -467,6 +467,10 @@ where $u in [-1, 1]$ and $v in [0, 2 pi]$. A plot of the surface is given below:
 Find the tangent vectors $T_u$ and $T_v$.
 #divider()
 
+$
+  T_u & = vec(-sinh(u)cos(v), sinh(u)sin(v), -cosh(u)) \
+  T_v & = vec(cosh(u)sin(v), cosh(u)cos(v), 0) \
+$
 
 ==
 Find $T_u times T_v$.
@@ -477,6 +481,10 @@ $
 $
 #divider()
 
+$
+  T_u times T_v & = abs(vec(-cosh^2(u)cos(v), -cosh^2(u)sin(v), -sinh(u)cosh(u)sin^2(v) - sinh(u)cosh(u)cos^2(v))) \
+                & = abs(vec(cosh^2(u)cos(v), -cosh^2(u)sin(v), -sinh(u)cosh(u))) \
+$
 
 ==
 By considering the $z$ component of $T_u times T_v$, determine which of the following normals orients the surface with outward pointing normals.
@@ -485,6 +493,11 @@ By considering the $z$ component of $T_u times T_v$, determine which of the foll
 - $n = -T_u times T_v$
 #divider()
 
+Choose a value for $u$, lets say $u > 0$. Converting this to cartesian coordinates, we can tell that this is the bottom half of the surface as $z = -sinh(u)$ which is negative when $u > 0$.
+
+$T_u times T_v$'s $z$ component is $-sinh(u) times cosh(u)$ which is negative for $u > 0$. However, for the normal to be pointing out in the bottom half of the surface, it should face up and be positive.
+
+Therefore, $n = -T_u times T_v$.
 
 ==
 The surface above is chosen to be *oriented with the outward normal* $n$ from part (c). For the vector field
@@ -494,6 +507,18 @@ $
 write $F dot n$ as a function $f(u, v)$.
 #divider()
 
+$
+  F(u, v) = -cosh(u)cos(v) i + cosh(u)sin(v) j + sinh(u) k
+$
+
+$
+  F dot n & = vec(-cosh(u)cos(v), cosh(u)sin(v), sinh(u)) dot -t_u times t_v \
+          & = vec(-cosh(u)cos(v), cosh(u)sin(v), sinh(u)) dot vec(-cosh^2(u)cos(v), cosh^2(u)sin(v), sinh(u)cosh(u)) \
+          & = cosh^3(u)cos^2(v) + cosh^3(u)sin^2(v) + sinh^2(u)cosh(u) \
+          & = cosh^3(u) + sinh^2(u)cosh(u) \
+          & = cosh(u)(cosh^2(u) + sinh^2(u)) \
+          & = cosh(u)(1 + 2sinh^2(u))
+$
 
 ==
 Hence calculate the flux integral which has the two equivalent forms:
@@ -506,4 +531,66 @@ $
     cos^2(x) + sin^2(x) = 1 quad quad & cos(2x) = 2 cos^2(x) - 1, \
   cosh^2(x) - sinh^2(x) = 1 quad quad & cosh(2x) = 2 cosh^2(x) - 1.
 $
+#divider()
+
+$
+  integral.double_S F dot dif S & = integral_0^(2pi) integral_(-1)^1 cosh(u)(1 + 2sinh^2(u))
+  dif u dif v \
+  & = 2 pi integral_(-1)^1 cosh(u)(1 + 2sinh^2(u))
+  dif u \
+  "Let" s & = sinh(u) \
+  & = 2pi integral_(-sinh(1))^sinh(1) 1 + 2s^2 dif s \
+  & = 2pi [s + 2/3s^3]_(-sinh(1))^(sinh(1)) \
+  & = 2pi [sinh(1) + 2/3 sinh^3(1) + sinh(1) + 2/3 sinh^3(1)]
+  & = 4pi [sinh(1) + 2/3 sinh^3(1)] \
+  & = 4pi sinh(1) + 8/3 sinh^3(1) \
+$
+
+=
+Consider the function $f: RR^2 -> RR$ defined by
+$
+  f(x, y) = (8x^33 + 9y^33)^(1\/33).
+$
+#divider()
+
+==
+For $(x, y) != (0, 0)$, find the partial derivatives of $f(x, y)$:
+$
+  (partial f) / (partial x) quad "and" quad (partial f) / (partial y).
+$
+#divider()
+
+
+==
+For positive integers $n$, find the following limits:
+$
+  lim_(n -> infinity) (partial f) / (partial x) (0, 1 / n), quad
+  lim_(n -> infinity) (partial f) / (partial x) (1 / n, 1 / n).
+$
+Does
+$
+  lim_((x, y) -> (0, 0)) (partial f) / (partial x) (x, y)
+$
+exist?
+#divider()
+
+
+==
+Find the values of
+$
+  (partial f) / (partial x) (0, 0) quad "and" quad (partial f) / (partial y) (0, 0).
+$
+#divider()
+
+
+==
+Recall that $(partial f) / (partial bold(v)) (bold(x)_0)$, the directional derivative of $f$ at $bold(x)_0$ in the direction of $bold(v) != bold(0)$, is defined via
+$
+  (partial f) / (partial bold(v)) (bold(x)_0) = lim_(h -> 0) (f(bold(x)_0 + h hat(bold(v))) - f(bold(x)_0)) / h,
+$
+where $hat(bold(v)) = bold(v) / norm(bold(v))$.
+
+What are the values of $nabla f(bold(0)) dot hat(bold(v))$ and $(partial f) / (partial bold(v)) (bold(0))$ where $bold(v) = vec(6, 1)$?
+
+Is $f$ a differentiable function at the origin? Explain your answer.
 #divider()
