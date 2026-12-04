@@ -336,10 +336,174 @@ $
 $
 #divider()
 
+$W = F dot s$ thus
+$
+  W & = integral F dot dif r \
+    & = integral F(r(t)) dot r'(t) dif t quad (r'(t) = (dif r)/(dif t)) \
+    & = integral_(-9pi)^(2pi) vec(-5t, 6sin t, 4 cos t) dot vec(-4sin t, 6cos t, -5) dif t \
+    & = 20t sin t + 36 sin t cos t - 20 cos t
+$
+
 ==
 Find a scalar field $phi.alt(x, y, z)$ such that $F = nabla phi.alt$ and $phi.alt(0, 0, 0) = -14$.
 #divider()
 
+Since $F = nabla phi$,
+$
+  phi_x & = z \
+  phi_y & = y \
+  phi_z & = x \
+$
+
+Integrating $phi_x & = z$ by $x$ gives
+$
+  phi & = x z + g(z, y) \
+$
+Since we know $phi_z = z$
+$
+          phi_z & = x + g_z = x \
+  therefore g_z & = 0
+$
+Finally,
+$
+  phi_y & = g_y = y \
+      g & = 1/2 y^2 + C \
+$
+
+Given the criteria $phi(0, 0, 0) = -14$
+$
+            phi & = x z + 1/2 y^2 + C \
+              C & = -14 \
+  therefore phi & = x z + 1/2 y^2 - 14
+$
+
 ==
 Calculate $W$.
+#divider()
+
+Since $F = nabla phi$, we have $h'(t) = F(r(t)) dot r'(t)$, thus $h'(t) = w(t)$.
+$
+  W & = integral_(-9pi)^(2pi) h'(t) dif t \
+  W & = h(2pi) - h(-9pi) \
+    & = phi(r(2pi)) - phi(r(-9pi)) \
+    & = phi(4, 0, -10pi) - phi(-4, 0, 45pi) \
+    & = -40pi - 14 - (-180pi - 14) \
+    & = 140pi
+$
+
+=
+Consider the vector field
+$
+  F(x, y, z) = (6 + 8x) i + (8 sin x + x^3 z) j + ((x^3 + 3) y) k.
+$
+#divider()
+
+For $F(x, y, z) = P(x, y, z) i + Q(x, y, z) j + R(x, y, z) k$
+==
+Calculate the divergence of $F$.
+#divider()
+
+$
+  "div" F = nabla dot F & = P_x + Q_y + R_z & = 8 + 0 + 0 & = 8
+$
+
+==
+Calculate the curl of $F$.
+#divider()
+
+$
+  "curl" F = nabla times F & = abs(mat(i, j, k; delta_x, delta_y, delta_z; P, Q, R))
+  & = vec(x^3 + 3 - x^3, -3y x^2, 8 cos x + 3 z x^2)
+  & = vec(3, -3y x^2, 8 cos x + 3 z x^2)
+$
+
+==
+Let $C$ be a smooth, simple closed curve in the $y z$-plane that has length $L$ and encloses a region of area $A$. Calculate
+$
+  integral.cont_C F dot dif r,
+$
+where $C$ is traversed *clockwise* when viewed from the positive $x$-axis.
+#divider()
+
+By Stokes theorem for a line integral
+$
+  integral.cont_C F dot dif r & = integral.double_S (nabla times F) dot n dif S
+$
+$n$ points in a direction such that $n$ and the direction of $C$ follow the right hand rule.
+Since $C$ is in the $y\-z$ plane and traversed clockwise, $n = -i$.
+
+$
+  integral.cont_C F dot dif r & = integral.double_S (nabla times F) dot -i dif S = -3 A quad \
+$$
+  ("curl" F dot -i "is the negative of only the i component of the curl")
+$
+
+==
+Let $S$ be a smooth, closed and bounded surface in $RR^3$ that has surface area $B$ and encloses a region of volume $V$. Calculate the outward flux of $F$ across the surface $S$, and enter your answer in the following box:
+#divider()
+
+By the divergence theorem
+
+By the Divergence theorem,
+$
+  "flux" & = integral.surf_S F dot n dif S \
+         & = integral.triple_E nabla dot F dif V \
+         & = integral.triple_E 8 dif V \
+         & = 8V
+$
+
+=
+Consider the one-sheeted hyperboloid parameterised by
+$
+  x = -cosh(u) cos(v), quad y = cosh(u) sin(v), quad z = -sinh(u)
+$
+where $u in [-1, 1]$ and $v in [0, 2 pi]$. A plot of the surface is given below:
+
+#image("assets/q7.png")
+
+#divider()
+
+==
+Find the tangent vectors $T_u$ and $T_v$.
+#divider()
+
+
+==
+Find $T_u times T_v$.
+
+To check your answer, you are given that when $v = pi$ and $u = ln(2)$,
+$
+  T_u times T_v = vec(-25\/16, 0, -15\/16).
+$
+#divider()
+
+
+==
+By considering the $z$ component of $T_u times T_v$, determine which of the following normals orients the surface with outward pointing normals.
+
+- $n = T_u times T_v$
+- $n = -T_u times T_v$
+#divider()
+
+
+==
+The surface above is chosen to be *oriented with the outward normal* $n$ from part (c). For the vector field
+$
+  F = x i + y j - z k,
+$
+write $F dot n$ as a function $f(u, v)$.
+#divider()
+
+
+==
+Hence calculate the flux integral which has the two equivalent forms:
+$
+  integral.double_S F dot dif S = integral.double_S F dot n dif S.
+$
+
+You might find the following identities useful:
+$
+    cos^2(x) + sin^2(x) = 1 quad quad & cos(2x) = 2 cos^2(x) - 1, \
+  cosh^2(x) - sinh^2(x) = 1 quad quad & cosh(2x) = 2 cosh^2(x) - 1.
+$
 #divider()
