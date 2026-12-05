@@ -819,9 +819,18 @@ and let $f(z) = e^(6|z|)$.
 Find the derivative of the parametrisation $gamma'(t)$.
 #divider()
 
+$
+  gamma'(t) = 5 + 5i
+$
+
 ==
 Find $f(gamma(t))$ as a function of $t$.
 #divider()
+
+$
+         f(z) & = e^(6abs(z)) \
+  f(gamma(t)) & = e^(6 abs((5 + 5i)t)) & = e^(6 sqrt(50 t^2)) & = e^(30sqrt(2) t)
+$
 
 ==
 Evaluate
@@ -830,7 +839,16 @@ $
 $
 #divider()
 
-=
+$
+  integral_gamma f(z) dif z & = integral_gamma f(gamma(t)) gamma'(t) dif t
+  & = integral_0^1 e^(30 sqrt(2) t) (5 + 5i) dif t \
+  & = (5 + 5i) [1/(30 sqrt(2)) e^(30 sqrt(2) t)]_0^1
+  & = (5 + 5i) [e^(30sqrt(2)) - 1]/(30sqrt(2)) \
+  Re(integral_gamma f(z) dif z) & = 5[e^(30sqrt(2)) - 1]/(30sqrt(2))
+  & = (sqrt(2)[e^(30sqrt(3)) - 1])/12
+$
+
+==
 Define functions $f: CC -> CC$ and $g: CC -> CC$ by
 $
   f(x + i y) = (e^(4x) cos(4y)) / (x - 3 + i y) quad "and" quad g(x + i y) = (e^(4x) sin(4y)) / (x - 3 + i y)
@@ -844,3 +862,143 @@ $
   J = integral.cont_gamma f(z) dif z.
 $
 #divider()
+
+$
+  J & = J + i integral.cont_gamma g(z) dif z = integral.cont_gamma f + g i dif z quad "since g integral = 0" \
+    & = integral.cont_gamma (e^(4x) cos(4 y) + e^4x sin(4y))/(x - 3 + i y) dif z \
+    & = integral.cont_gamma (e^(4x)e^(i 4 y))/(x + i y - 3) dif z \
+    & = integral.cont_gamma e^(4z)/(z - 3) dif z \
+    & = 2 pi i e^(4 dot 3) quad "using the cauchy integration (z = 3 is within the contour)" \
+    & = 2 pi i e^12
+$
+
+=
+==
+Consider the function
+$
+  f(z) = 2 / (z + 4) + 5 / (z - 16 i).
+$
+There are three maximal regions for Laurent series expansions of $f(z)$ about the point $z_0 = -8 i$, which can be described by the inequalities
+$
+  |z + 8 i| < R_1, quad R_1 < |z + 8 i| < R_2 quad "and" quad R_2 < |z + 8 i|.
+$
+What are $R_1$ and $R_2$?
+#divider()
+
+The regions for a a Laurent series are bounded by circle centered at $z_0$ with a radius the distance of the function's singularities from $z_0$.
+
+Thus, the two bounds we have are
+$
+     abs(-4 + 8i) & = 4 sqrt(5) \
+  abs(-16 i + 8i) & = 24 \
+$
+
+Thus $R_1 = 4 sqrt(5), R_2 = 24$.
+
+==
+Now consider the function
+$
+  g(z) = 5 / (z - 16 i).
+$
+Find constants $a$ and $b$ such that the function can be rewritten as
+$
+  g(z) = a / (1 - b (z + 8 i)).
+$
+#divider()
+
+$
+            5/(z - 16i) & = a/(1 - b(z + 8i)) \
+       5 - 5b z - 40b i & = z a - 16 i a \
+                      a & = -5b \
+             5 - 40 b i & = -16 i a \
+  16 dot 5 b i - 40 b i & = 5 \
+                      b & = -i/24 \
+                      a & = (5 i)/24
+$
+
+==
+Let
+$
+  sum_(n=-oo)^(oo) c_n (z + 8 i)^n
+$
+be the Laurent series for $g(z)$ about $z_0 = -8 i$ that is valid at the point $-33 i$. Find the coefficients $c_(-3)$ and $c_9$.
+#divider()
+
+The bounds for $g(z)$ is $abs(16i + 8i) = 24$.
+
+Since $abs(-33i + 8i) = 25 > 24$, we are in the outer region.
+
+Thus we can rewrite $g(z)$ as
+$
+  a/(1 - b(z + 8i)) & = a/(1 - b omega) & = -a/(b omega)/(1 - 1/(b omega)) quad "where" omega = z + 8 i
+$
+
+Thus,
+$
+  g(z) = -a/(b omega) sum (1/(b omega))^n = -a/(b omega) sum b^(-n)omega^(-n) = -sum a b^(-n - 1) omega^(-n-1)
+$
+
+Thus,
+$
+  c_(-3) & = -a b^(-3) \
+         & = -(5i)/24 dot (-i/24)^(-3) \
+         & = -2880
+$
+Since we are in the outer region, there are no positive powers so $c_9 = 0$.
+
+=
+==
+Consider the integral
+$
+  I = integral_0^(2 pi) 1/(6 + 3 cos(theta)) dif theta.
+$
+By using the substitution $z = e^(i theta)$ this integral is equivalent to
+$
+  integral.cont_(abs(z) = 1) a/(z^2 + b z + c) dif z,
+$
+for some constants $a$, $b$ and $c$. Find these constants.
+#divider()
+
+By euler's formula
+$
+  z + 1/z = e^(i theta) + e^(-i theta) = cos(theta) + i sin(theta) + cos(theta) - i sin theta = 2 cos(theta) \
+  cos(theta) = (z + 1/z)/2
+$
+
+$
+  (dif z)/(dif theta) = i e^(i theta) quad
+  dif z = i z dif theta quad
+  dif theta = 1/(i z) dif z
+$
+
+Thus
+$
+  I = integral 1/(6 + 3 cos theta) dif theta = integral 1/(6 + 3 (z + 1/z)/2) 1/(i z) dif z \
+  = integral 1/(6 i z + 3/2 i z^2 + 3/2 i) dif z
+  = integral -(2/3 i)/(z^2 + 4 z + 1) dif z
+$
+Therefore $a = -2/3 i quad b = 4 quad c = 1$.
+
+==
+Now suppose you are given the identity
+$
+  integral_0^(2 pi) e^(5 i theta)/(24 + 6 cos(theta)) dif theta
+  = -(2i)/6 integral.cont_(abs(z) = 1) z^5/((z - (sqrt(15) - 4))(z - (-sqrt(15) - 4))) dif z.
+$
+Evaluate the integrals
+$
+  J = integral_0^(2 pi) cos(5 theta)/(24 + 6 cos theta) dif theta
+  quad "and" quad
+  K = integral_0^(2 pi) sin(5 theta)/(24 + 6 cos theta) dif theta.
+$
+#divider()
+
+$
+  J + i K = integral (cos(5 theta) + sin(5 theta))/(24 + 6 cos theta) dif theta = -(2 i)/6 integral_(abs(z) = 1) z^5/(z - (sqrt(15) - 4)(z - (-sqrt(15) - 4))) dif z
+$
+
+This integral has the roots $sqrt(15) - 4$ and $-sqrt(15) - 4$.
+Since only $sqrt(15) - 4$ is within $abs(z) = 1$, the integral equals
+$
+  2 pi i dot -(2 i)/6 dot (sqrt(15) - 4)^5/(sqrt(15) - 4 - (-sqrt(15) - 4)) & = 1/3 pi dot (sqrt(15) - 4)^5/sqrt(15)
+$
