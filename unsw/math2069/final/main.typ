@@ -1002,3 +1002,67 @@ Since only $sqrt(15) - 4$ is within $abs(z) = 1$, the integral equals
 $
   2 pi i dot -(2 i)/6 dot (sqrt(15) - 4)^5/(sqrt(15) - 4 - (-sqrt(15) - 4)) & = 1/3 pi dot (sqrt(15) - 4)^5/sqrt(15)
 $
+
+=
+==
+Consider the function $f$ defined by the expression
+$
+  f(z) = (sin(2z) + (3 + 3i) z)/(-5 z^2 + 3 i z).
+$
+This function has two singularities $a, b in CC$, with $abs(a) < abs(b)$. Find the values of the singularities of $f$.
+#divider()
+
+Singularities occur when
+$
+  -5z^2 + 3 i z & = 0 \
+     z(3i - 5z) & = 0 \
+$
+$
+  z = 0 "or" 3i - 5z = 0 \
+  z = 3i/5
+$
+
+==
+Next, consider the function $g$ defined by the expression
+$
+  g(z) = ((e^(-2 i z) - e^(-2 z)) sin(3 pi z))/((3 z^6 - 8 z^5)(z - 2i)).
+$
+You are given that this function has three singularities, $0$, $8/3$ and $2i$. Classify these singularities.
+#divider()
+
+The singularity order is the order of zero in denominator subtract order of zero in numerator.
+
+$
+  g(z) & = ((e^(-2 i z) - e^(-2 z)) sin(3 pi z))/(z^5(3z - 8)(z - 2i)) \
+$
+
+Singularity $0$
+$
+  (0 dot 0)/(0^5) "order is" 5 - 2 = 3 \
+$
+Singularity $8/3$
+$
+  (0)/(0) "order is" 1 - 1 = 0 \
+$
+Singularity $2i$
+$
+  1/0 "order is" 1 - 0 = 1 \
+$
+
+==
+Now, consider the function $h$ defined by the expression
+$
+  h(z) = (cos(2z) - cosh(2z))/((z + 4)(3z + (9 + 9i))).
+$
+You are given that this function has two singularities, $-4$ and $-3 - 3i$, and that both are simple poles. Calculate the residues of these singularities.
+#divider()
+
+First singularity $z = -4$
+$
+  h(z) = (cos(8) - cosh(8))/(-13 + 9 + 9i) = (cos(8) - cosh(8))/(9i - 3)
+$
+
+Second is $z = -3 - 3i$
+$
+  h(z) = (cos(6 + 6i) - cosh(6 + 6i))/(3(-3 - 3i + 4)) = (cos(6 + 6i) - cosh(6 + 6i))/(3 - 9i)
+$
