@@ -15,6 +15,12 @@
   pagebreak()
   it
 }
+#let divider() = block(
+  above: 6pt,
+  below: 1em,
+  width: 100%,
+  line(length: 100%, stroke: 1pt + luma(150)),
+)
 #set image(width: 50%)
 #show image: it => align(center, it)
 #let ee(n) = $times 10^(#n)$
@@ -634,3 +640,207 @@ $
                              & = h(8 dot (6/sqrt(37))^33 + 9 dot (1/sqrt(37))^33)^(1/33) / h \
                              & = (8 dot 6^33 + 9)^(1/33)/sqrt(37)
 $
+
+=
+Let
+$
+  A = {z in CC "such that" |"Im"(z)| <= 10}
+$
+and
+$
+  B = {z in CC "such that" "Im"(z) != 5}.
+$
+#divider()
+
+Set is open if the set does not include any points on its boundary.
+Therefore $A$ and not open and $B$ is open.
+
+Set is path connected if there is a path through the set from any point to any other point.
+$A$ is an infinitely long rectangle meaning it is path connected.
+$B$ is separated by the line $Im(z) = 5$ meaning it is not path connected.
+
+A set is a domain if it is both open and path connected. Thus neither $A$ or $B$ is a domain.
+
+==
+Let
+$
+  D = {z in CC "such that" 5 < |z| < 7 "and" pi / 12 < "Arg"(z) < pi / 6},
+$
+and define $f: CC without {0} -> CC$ by
+$
+  f(z) = i z^3 / (|z|^5).
+$
+Find real numbers $alpha$, $beta$, $gamma$ and $delta$ such that the image of $D$ under $f$ is equal to the set
+$
+  {z in CC "such that" alpha < |z| < beta "and" gamma < "Arg"(z) < delta}.
+$
+Enter the values in the following boxes:
+#divider()
+
+By substituting $z = r e^(i theta)$ into the map, we can find how the map changes $abs(z)$ and $angle z$.
+
+$
+  f(z) & = i z^3/abs(z)^5
+  & = i (r e^(i theta))^3/abs(r e^(i theta))^5
+  & = i r^3 e^(i 3 theta) dot 1/r^5
+  & = 1/r^2 e^(i(3 theta + pi/2))
+$
+
+Thus, our new bounds are $1/5^2 = 1/25, 1/7^2 = 1/49, 3 dot pi/12 + pi/2 = 3 pi/4, 3 dot pi/6 + pi/2 = pi$.
+
+Therefore
+$
+  alpha & = 1/49 quad
+          beta & = 1/25 quad
+                 gamma & = 3 pi/4 quad
+                         delta & = pi
+$
+
+=
+Let $f(x + i y) = u(x, y) + i v(x, y)$ for $(x, y) in RR^2$, where
+$
+  u(x, y) = x^2 - y^2 - 3x + cos(x) cosh(y)
+$
+is *harmonic* on $RR^2$, and $v(x, y)$ is the harmonic conjugate for $u(x, y)$ on $RR^2$ such that $v(0, 0) = 0$.
+
+==
+Find $u_x (x, y)$ and $u_y (x, y)$.
+#divider()
+
+$
+  u_x & = 2x - 3 - sin x cosh y \
+  u_y & = -2y + cos x sinh y
+$
+
+==
+Find $f'(i)$.
+#divider()
+
+Since $f$ is analytic
+$
+     f' & = u_x - i u_y \
+  f'(i) & = f'(0, 1) = -3 + i(2 - sinh(1))
+$
+
+==
+Find $v(x, y)$.
+#divider()
+
+From part d)
+$
+  f(z) & = z^2 - 3z + cos(z)
+$
+Substituting $z = x + i y$ gives
+$
+  f(x + i y) & = (x + i y)^2 - 3(x + i y) + cos(x + i y) \
+             & = x^2 + 2i x y - y^2 - 3x - 3i y + cos(x)cos(i y) - sin(x)sin(i y) \
+             & = x^2 - y^2 - 3x + cos(x)cosh(y) + i (2x y - 3y - sin(x)sinh(y)) \
+$
+Since $f(x + i y) = u(x, y) + i v(x, y)$, $v(x, y) = 2 x y - 3y - sin(x)sinh(y)$
+
+==
+Find $f(z)$ for $z in CC$, expressing your answer solely in terms of known entire functions of $z$ (e.g., polynomials, exponential, trigonometric and hyperbolic functions).
+#divider()
+
+Since $f'$ is analytic, it is determined by its values on the real axis, thus we can set $y = 0$ and replace $x$ with $z$.
+$
+  f'(z) & = 2z - 3 - sin(z) \
+   f(z) & = z^2 - 3z + cos(z)
+$
+
+=
+==
+Find $log(-sqrt(3) + i)$, expressing your answer in terms of an arbitrary integer $k$.
+#divider()
+
+$
+  log(z) & = ln abs(z) + i arg(z) \
+         & = ln sqrt(sqrt(3)^2 + 1^2) + i arctan(-1/sqrt(3)) \
+         & = ln 2 + i ((5pi)/6 + 2k pi)
+$
+
+==
+Find $"Log"(-sqrt(3) + i)$.
+#divider()
+
+The principle log ensures that $-pi < arg(z) < pi$.
+Thus
+$
+  "Log"(-sqrt(3) + i) = ln 2 + i (5 pi)/6
+$
+
+==
+Let $log_alpha (z)$ be the branch of the logarithm function defined by the choice of argument
+$
+  6 pi < arg_alpha (z) <= 8 pi.
+$
+Find $log_alpha (-sqrt(3) + i)$.
+#divider()
+
+$
+  6pi < (5 pi)/6 + 2 k pi <= 8pi \
+  6pi < (41 pi)/6 <= 8 pi
+$
+
+Therefore
+$
+  log_alpha (-sqrt(3) + i) = ln 2 + i (41 pi)/6
+$
+
+==
+Consider the function
+$
+  f(z) = log_alpha (i z - 5 + 2 i).
+$
+Find a complex number $w$ in the domain of $f$ such that the function is *not* analytic at $w$.
+#divider()
+
+Not analytic when parameter of the log is on the branch cut.
+
+Branch cut is at $6pi$ or $0pi$. Thus if $i z - 5 + 2 i$ is real and positive the function won't be analytic.
+
+$
+  Re(i z - 5 + 2 i) & > 0 \
+             -y - 5 & > 0 \
+                  y & < -5 \
+  Im(i z - 5 + 2 i) & = 0 \
+              x + 2 & = 0 \
+                  x & = -2
+$
+
+=
+Let $gamma$ be the line segment from $0$ to $5 + 5i$, parametrised as
+$
+  gamma(t) = (5 + 5i) t, quad 0 <= t <= 1,
+$
+and let $f(z) = e^(6|z|)$.
+
+==
+Find the derivative of the parametrisation $gamma'(t)$.
+#divider()
+
+==
+Find $f(gamma(t))$ as a function of $t$.
+#divider()
+
+==
+Evaluate
+$
+  I = "Re"(integral_gamma e^(6|z|) dif z).
+$
+#divider()
+
+=
+Define functions $f: CC -> CC$ and $g: CC -> CC$ by
+$
+  f(x + i y) = (e^(4x) cos(4y)) / (x - 3 + i y) quad "and" quad g(x + i y) = (e^(4x) sin(4y)) / (x - 3 + i y)
+$
+for all $x, y in RR$. Let $gamma$ be the contour given by the circle $|z - 3| = 4$, oriented anti-clockwise. Given that
+$
+  integral.cont_gamma g(z) dif z = 0,
+$
+find
+$
+  J = integral.cont_gamma f(z) dif z.
+$
+#divider()
