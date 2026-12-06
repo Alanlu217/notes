@@ -1066,3 +1066,80 @@ Second is $z = -3 - 3i$
 $
   h(z) = (cos(6 + 6i) - cosh(6 + 6i))/(3(-3 - 3i + 4)) = (cos(6 + 6i) - cosh(6 + 6i))/(3 - 9i)
 $
+
+=
+==
+In this question, we shall be interested in using complex methods to evaluate real improper integrals. First, consider the improper integral
+$
+  integral_(-infinity)^infinity (cos(2x) dif x)/(3x^2 + 12x + 15). quad (*)
+$
+Based solely on the behaviour of the integrand of $(*)$, briefly explain why this improper integral must converge.
+#divider()
+
+The denominator is
+$
+  3x^2 + 12x + 15 = 3((x + 2)^2 + 1) > 0,
+$
+so the integrand is continuous on $RR$. Since $abs(cos(2x)) <= 1$,
+$
+  abs(cos(2x)/(3x^2 + 12x + 15)) <= 1/(3x^2 + 12x + 15) tilde 1/(3x^2) "as" abs(x) -> infinity.
+$
+By comparison with $integral 1/x^2 dif x$, which converges at infinity, the integral converges (absolutely).
+
+==
+Now, consider the contour $C = C_1 + C_2$, where
+$
+  C_1: z(x) = x, quad -R <= x <= R, \
+  C_2: z(theta) = R e^(i theta), quad 0 <= theta <= pi,
+$
+and $R$ is "sufficiently large". To calculate $(*)$ via complex methods, we use the residue theorem on
+$
+  integral.cont_C f(z) dif z.
+$
+Find the integrand $f(z)$ and the smallest possible valid bound $R > dots$.
+#divider()
+
+Take
+$
+  f(z) = e^(2 i z)/(3z^2 + 12z + 15),
+$
+since $Re(e^(2 i x)) = cos(2x)$ on the real line, and $e^(2 i z)$ is bounded in the upper half plane.
+
+The poles occur when
+$
+  3z^2 + 12z + 15 & = 0 \
+     z^2 + 4z + 5 & = 0 \
+                z & = -2 plus.minus i
+$
+Both have modulus $sqrt(4 + 1) = sqrt(5)$, so for $C$ to enclose the pole $-2 + i$ we need
+$
+  R > sqrt(5).
+$
+
+==
+Now, consider the new contour integral
+$
+  integral_(C_2) (3 e^(i z) dif z)/(z^2 - 4z + 4),
+$
+where $C_2$ is the semicircular contour (without the diameter along the real line) for appropriately large $R$. Then, by the #underline[#h(2cm)], we find that
+$
+  abs(integral_(C_2) (3 e^(i z) dif z)/(z^2 - 4z + 4)) <= dots -> 0
+$
+as $R -> infinity$. (Enter the smallest possible valid bound via standard methods.)
+#divider()
+
+By the ML-inequality (estimation lemma), $abs(integral_C g(z) dif z) <= M L$ where $abs(g(z)) <= M$ on $C$ and $L$ is the length of $C$.
+
+On $C_2$, with $z = x + i y$ and $y >= 0$:
+$
+  abs(e^(i z)) = e^(-y) <= 1, \
+  abs(z^2 - 4z + 4) = abs(z - 2)^2 >= (abs(z) - 2)^2 = (R - 2)^2.
+$
+So
+$
+  abs((3 e^(i z))/(z^2 - 4z + 4)) <= 3/(R - 2)^2.
+$
+The length of $C_2$ is $pi R$, so
+$
+  abs(integral_(C_2) (3 e^(i z) dif z)/(z^2 - 4z + 4)) <= (3 pi R)/(R - 2)^2 -> 0 "as" R -> infinity.
+$
