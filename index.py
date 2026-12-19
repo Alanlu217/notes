@@ -20,8 +20,9 @@ STYLE = """\
     a { text-decoration: none; }
     a:hover { text-decoration: underline; }
     summary { cursor: pointer; }
-    summary::before { content: "📁 "; }
-    .file::before { content: "📄 "; }
+    summary::before { content: "[dir] "; color: gray; }
+    summary.note::before { content: "[pdf] "; color: gray; }
+    .file::before { content: "[pdf] "; color: gray; }
     @media (max-width: 600px) {
       body { margin: 1rem auto; font-size: 1.15rem; }
       h1 { font-size: 1.6rem; }
@@ -29,22 +30,42 @@ STYLE = """\
     }"""
 
 
-def render_dir(d):
-    subdirs = sorted(p for p in d.iterdir() if p.is_dir())
-    pdfs = sorted(p for p in d.iterdir() if p.is_file() and p.suffix == ".pdf")
+def link(pdf, cls=""):
+    href = quote(pdf.relative_to(OUT).as_posix())
+    cls_attr = f' class="{cls}"' if cls else ""
+    return f'<a{cls_attr} href="{href}">{html.escape(pdf.stem)}</a>'
 
-    lines = ["<ul>"]
-    for sub in subdirs:
-        lines.append(f"<li><details><summary>{html.escape(sub.name)}/</summary>")
-        lines.append(render_dir(sub))
-        lines.append("</details></li>")
-    for pdf in pdfs:
-        href = quote(pdf.relative_to(OUT).as_posix())
-        lines.append(
-            f'<li><a class="file" href="{href}">{html.escape(pdf.name)}</a></li>'
-        )
-    lines.append("</ul>")
-    return "\n".join(lines)
+
+def note_pdf(d):
+    """The note's own PDF (out/<dir>/<dir>.pdf), if this folder is a note."""
+    p = d / f"{d.name}.pdf"
+    return p if p.is_file() else None
+
+
+def render_entry(sub):
+    pdf = note_pdf(sub)
+    has_children = any(p.is_dir() for p in sub.iterdir())
+
+    if pdf and not has_children:
+        return f"<li>{link(pdf, 'file')}</li>"
+
+    if pdf:
+        summary = f'<summary class="note">{link(pdf)}</summary>'
+    else:
+        summary = f"<summary>{html.escape(sub.name)}/</summary>"
+    return f"<li><details>{summary}\n{render_dir(sub)}\n</details></li>"
+
+
+def render_dir(d):
+    own = note_pdf(d) if d != OUT else None
+    entries = []
+    for p in d.iterdir():
+        if p.is_dir():
+            entries.append((p.name.lower(), render_entry(p)))
+        elif p.is_file() and p.suffix == ".pdf" and p != own:
+            entries.append((p.name.lower(), f"<li>{link(p, 'file')}</li>"))
+    entries.sort(key=lambda e: e[0])
+    return "\n".join(["<ul>", *(markup for _, markup in entries), "</ul>"])
 
 
 def main():
@@ -70,7 +91,7 @@ def main():
             "",
         ]
     )
-    (OUT / "index.html").write_text(page)
+    (OUT / "index.html").write_text(page, encoding="utf-8")
     print("generated out/index.html")
 
 
